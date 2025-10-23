@@ -1,0 +1,415 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Myntra Clone</title>
+  <!-- Bootstrap CSS -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet">
+  <!-- Material Symbols -->
+  <link rel="stylesheet"
+    href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200" />
+  <style>
+    body {
+      font-family: Assistant, -apple-system, BlinkMacSystemFont, Segoe UI, Roboto, Helvetica, Arial, sans-serif;
+      margin: 0;
+      padding: 0;
+    }
+
+    .image {
+      width: 53px;
+      height: 36px;
+    }
+
+    .nav-item {
+      text-align: center;
+      text-decoration: none;
+      font-size: 14px;
+      letter-spacing: .3px;
+      color: #282c3f;
+      font-weight: 700;
+    }
+
+    .search-bar {
+      display: flex;
+      align-items: center;
+      background-color: #f5f5f6;
+      border-radius: 5px;
+      padding: 5px 10px;
+      width: 100%;
+      max-width: 400px;
+      margin-right: 30px;
+    }
+
+    .search-bar input {
+      border: none;
+      outline: none;
+      background: none;
+      width: 100%;
+      font-size: 14px;
+    }
+
+    .search-bar .material-symbols-outlined {
+      color: #696e79;
+      margin-right: 8px;
+    }
+
+    .icon-group {
+      display: flex;
+      align-items: center;
+      gap: 25px;
+    }
+
+    .icon-item {
+      text-align: center;
+      font-size: 12px;
+      font-weight: 600;
+      color: #282c3f;
+    }
+
+    .icon-item .material-symbols-outlined {
+      font-size: 22px;
+      display: block;
+      margin: auto;
+      color: #282c3f;
+    }
+
+    /* Banner Section */
+    .main {
+      width: 100%;
+      display: flex;
+      justify-content: center;
+      flex-wrap: wrap;
+      background-color: #fff;
+      padding: 10px 0;
+    }
+
+    .banner-image {
+      width: 50%;
+      height: auto;
+      object-fit: cover;
+    }
+
+    /* Banner Containers */
+    .banner-container {
+      width: 100%;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      margin-top: 20px;
+    }
+
+    .banner1 {
+      width: 984px;
+      display: flex;
+      justify-content: center;
+      gap: 10px;
+      margin: 10px 0;
+    }
+
+    .banner1 img {
+      width: 100%;
+      height: auto;
+      border-radius: 5px;
+    }
+
+    .banner2,
+    .banner3 {
+      width: 100%;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      margin-top: 20px;
+      background-color: #fff;
+    }
+
+    .banner2 img,
+    .banner3 img {
+      width: 1100px;
+      height: auto;
+      border-radius: 5px;
+    }
+
+    /* Category Section */
+    .category-container {
+      width: 100%;
+      background-color: #fff;
+      padding: 20px 0;
+    }
+
+    .category-container h2 {
+      text-align: center;
+      font-weight: 700;
+      margin: 30px 0;
+    }
+
+    .category-grid {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 20px;
+    }
+
+    .category-grid img {
+      width: 180px;
+      height: auto;
+      border-radius: 10px;
+      transition: transform 0.3s ease;
+    }
+
+    .category-grid img:hover {
+      transform: scale(1.05);
+    }
+
+    /* Dot Container */
+    .dot-container {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      padding: 20px 0;
+      background-color: #fff;
+      width: 100%;
+    }
+     .dot-container1 {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      padding: 20px 0;
+      background-color: #fff;
+      width: 100%;
+    }
+
+    .dot-list {
+      display: flex;
+      gap: 12px;
+      list-style: none;
+      padding: 0;
+      margin: 0;
+    }
+    
+    .dot-list1 {
+      display: flex;
+      gap: 12px;
+      list-style: none;
+      padding: 0;
+      margin: 0;
+    }
+
+    .dot {
+      width: 12px;
+      height: 12px;
+      background-color: #ccc;
+      border-radius: 50%;
+      transition: background-color 0.3s ease;
+      cursor: pointer;
+    }
+     .dot1 {
+      width: 12px;
+      height: 12px;
+      background-color: #ccc;
+      border-radius: 50%;
+      transition: background-color 0.3s ease;
+      cursor: pointer;
+    }
+
+    .dot:hover {
+         background-color: #282c3f;
+    }
+    /* Footer */
+    footer {
+      background-color: #f5f5f6;
+      text-align: center;
+      padding: 20px;
+      color: #696e79;
+      font-size: 14px;
+      margin-top: 30px;
+    }
+
+    @media (max-width: 768px) {
+      .banner-image {
+        width: 100%;
+      }
+
+      .search-bar {
+        max-width: 100%;
+        margin: 10px 0;
+      }
+
+      .icon-group {
+        gap: 15px;
+      }
+
+      .banner1 img,
+      .banner2 img,
+      .banner3 img {
+        width: 95%;
+      }
+
+      .category-grid img {
+        width: 45%;
+      }
+    }
+
+    .nav-item a:hover {
+      border-bottom: 2px solid red;
+      text-align: center;
+      text-decoration: none;
+      letter-spacing: .3px;
+    }
+    .container{
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      width: 100%;
+      /* height: 50px; */
+    }
+    .container1{
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      width: 100%;
+      /* height: 50px; */
+
+    }
+  </style>
+</head>
+
+<body>
+  <!-- Header -->
+  <header class="header">
+    <nav class="navbar navbar-expand-lg bg-body-tertiary px-3">
+      <div class="container-fluid">
+        <a class="navbar-brand" href="#">
+          <img class="image" src="https://upload.wikimedia.org/wikipedia/commons/b/bc/Myntra_Logo.png" alt="Myntra Logo">
+        </a>
+        <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarSupportedContent"
+          aria-controls="navbarSupportedContent" aria-expanded="false" aria-label="Toggle navigation">
+          <span class="navbar-toggler-icon"></span>
+        </button>
+        <div class="collapse navbar-collapse" id="navbarSupportedContent">
+          <ul class="navbar-nav me-auto mb-2 mb-lg-0">
+            <li class="nav-item"><a class="nav-link active" href="#">MEN</a></li>
+            <li class="nav-item"><a class="nav-link active" href="#">WOMEN</a></li>
+            <li class="nav-item"><a class="nav-link active" href="#">KIDS</a></li>
+            <li class="nav-item"><a class="nav-link active" href="#">HOME</a></li>
+            <li class="nav-item"><a class="nav-link active" href="#">BEAUTY</a></li>
+            <li class="nav-item"><a class="nav-link active" href="#">GENZ</a></li>
+            <li class="nav-item"><a class="nav-link active" href="#">STUDIO<sup style="color: red;">NEW</sup></a></li>
+          </ul>
+          <!-- Search Bar -->
+          <div class="search-bar">
+            <span class="material-symbols-outlined">search</span>
+            <input type="text" placeholder="Search for products, brands and more">
+          </div>
+          <!-- Icons -->
+          <div class="icon-group">
+            <div class="icon-item">
+              <span class="material-symbols-outlined">person</span>
+              <span>Profile</span>
+            </div>
+            <div class="icon-item">
+              <span class="material-symbols-outlined">favorite</span>
+              <span>Wishlist</span>
+            </div>
+            <div class="icon-item">
+              <span class="material-symbols-outlined">shopping_bag</span>
+              <span>Bag</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </nav>
+  </header>
+
+  <!-- Banner Section -->
+  <section class="main">
+    <img class="banner-image"
+      src="https://assets.myntassets.com/f_webp,w_980,c_limit,fl_progressive,dpr_2.0/assets/images/2025/OCTOBER/6/pQVW5cro_d4a268cc5b9f42e1b8c971d1751d0e6f.png"
+      alt="Banner 1">
+    <img class="banner-image"
+      src="https://assets.myntassets.com/f_webp,w_980,c_limit,fl_progressive,dpr_2.0/assets/images/2025/OCTOBER/6/8vKu9B0j_5220f0a54eb244938dcdf98aa867b31b.png"
+      alt="Banner 2">
+  </section>
+
+  <!-- Banner1 -->
+  <div class="banner-container">
+    <div class="banner1">
+      <img
+        src="https://assets.myntassets.com/w_490,c_limit,fl_progressive,dpr_2.0/assets/images/2025/OCTOBER/6/9f8AmpdX_b068c541574f4cb5922fd5ac293bdb5f.png"
+        alt="Banner 3">
+      <img
+        src="https://assets.myntassets.com/f_webp,w_490,c_limit,fl_progressive,dpr_2.0/assets/images/2025/OCTOBER/6/OeHwiVPH_08c978201ba54fb5ac1947076edac644.png"
+        alt="Banner 4">
+    </div>
+  </div>
+
+  <!-- Banner2 -->
+  <div class="banner2">
+    <img
+      src="https://assets.myntassets.com/f_webp,w_980,c_limit,fl_progressive,dpr_2.0/assets/images/2025/OCTOBER/5/SuULIPTd_9be52e8a9b9f4e3eb6317d4e95267505.gif"
+      alt="Banner 5">
+  </div>
+   <div class="dot-container1">
+    <div class="container1">
+      <ul class="dot-list1">
+        <li class="dot"></li>
+        <li class="dot"></li>
+        <li class="dot"></li>
+        <li class="dot"></li>
+        <li class="dot"></li>
+        <li class="dot"></li>
+      </ul>
+    </div>
+  </div>
+
+  <!-- Banner3 -->
+  <div class="banner3">
+    <img
+      src="https://assets.myntassets.com/f_webp,w_980,c_limit,fl_progressive,dpr_2.0/assets/images/2025/OCTOBER/6/aerrpif9_1d0fdc025eae4776846b18b016e034d0.jpg"
+      alt="Banner 6">
+  </div>
+
+  <!-- Category Section -->
+  <section class="category-container">
+    <div class="category-grid">
+      <img
+        src="https://assets.myntassets.com/f_webp,w_163,c_limit,fl_progressive,dpr_2.0/assets/images/2025/OCTOBER/6/kGjnsOxN_196ab340683a43fa82aebd689c15c90e.png">
+      <img
+        src="https://assets.myntassets.com/f_webp,w_163,c_limit,fl_progressive,dpr_2.0/assets/images/2025/OCTOBER/6/BfdzrTID_db3e2332c9d14f6388c380de5b21b5df.png">
+      <img
+        src="https://assets.myntassets.com/f_webp,w_163,c_limit,fl_progressive,dpr_2.0/assets/images/2025/OCTOBER/6/2TQLRjx5_7754d2d7eabb4336ac1b91291e6e04a2.png">
+      <img
+        src="https://assets.myntassets.com/f_webp,w_163,c_limit,fl_progressive,dpr_2.0/assets/images/2025/OCTOBER/6/G76xMhFh_337a015ea64140ae8f50230da9219143.png">
+      <img
+        src="https://assets.myntassets.com/f_webp,w_163,c_limit,fl_progressive,dpr_2.0/assets/images/2025/OCTOBER/6/HqWJLKNR_a36960c516b44483b162c8842e51232b.png">
+      <img
+        src="https://assets.myntassets.com/f_webp,w_163,c_limit,fl_progressive,dpr_2.0/assets/images/2025/OCTOBER/6/XLHBB9B1_c81d432073e449fdb1385bb32a008a2d.png">
+    </div>
+  </section>
+
+  <!-- Six Dots Container -->
+  <div class="dot-container">
+    <div class="container">
+      <ul class="dot-list">
+        <li class="dot"></li>
+        <li class="dot"></li>
+        <li class="dot"></li>
+        <li class="dot"></li>
+        <li class="dot"></li>
+        <li class="dot"></li>
+      </ul>
+    </div>
+  </div>
+   <div class="banner3">
+    <img src= "https://assets.myntassets.com/f_webp,w_980,c_limit,fl_progressive,dpr_2.0/assets/images/2025/OCTOBER/11/IwuJRLGq_003414bb3a5a4030bec6aca0d6d8f55a.jpg" alt="Banner 6">
+  </div>
+  <!-- Footer -->
+  <footer>
+    <div class="footer">
+         
+    </div>
+  </footer>
+</body>
+
+</html>
